@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: rm -rf nova && mkdir nova && unzip -q nova-v16.zip -d nova
+        run: rm -rf nova && mkdir nova && unzip -q nova-v17.zip -d nova
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,6 +19,5 @@ jobs:
         run: bash prebuild.sh && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Nova16-apk
+          name: Nova17-apk
           path: nova/app/build/outputs/apk/debug/app-debug.apk
-          
